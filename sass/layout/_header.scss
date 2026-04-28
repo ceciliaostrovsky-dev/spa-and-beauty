@@ -1,0 +1,46 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+@use "../abstracts/placeholders" as *;
+
+.header {
+  background-color: transparent;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 0;
+  z-index: 100;
+
+  &__container {
+    @extend %flex-center;
+    justify-content: space-between;
+  }
+
+  &__action {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+
+  &__group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__auth {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  &__link-signin {
+    font-family: $font-secondary;
+    font-size: 18px;
+    color: $primary-color;
+
+    &:hover {
+      color: $gray;
+    }
+  }
+}

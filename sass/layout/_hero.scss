@@ -1,0 +1,145 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+@use "../abstracts/placeholders" as *;
+
+.hero {
+  overflow: hidden;
+  position: relative;
+  height: 720px;
+  width: 100%;
+  padding: 0;
+
+  // 1. FONDO GRIS
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 30%;
+    height: 80%;
+    background-color: #faf8f5;
+    z-index: 0;
+  }
+
+  // 2. BLOQUE CYAN
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 37%;
+    height: 80%;
+    background-color: $cyan;
+    z-index: 0;
+  }
+
+  // 3. FLOR DE LOTO
+  &__lotus {
+    position: absolute;
+    top: 14%;
+    right: 18%;
+    width: 20rem;
+    height: 20rem;
+    background-image: url("/img/Lotus-xl.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.05;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  &__container {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    height: 100%;
+    padding-top: 150px;
+    z-index: 10;
+  }
+
+  &__content {
+    z-index: 10;
+    flex: 0 0 50%;
+
+    .hero__title {
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 54px;
+      color: $primary-color;
+      padding-bottom: 32px;
+    }
+
+    .hero__description {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 32px;
+      color: $gray;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+
+      .hero__video {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        .hero__play-btn {
+          @extend %flex-center;
+          margin: 0;
+          margin-top: 30px;
+          padding: 0;
+          width: 100px;
+          height: 100px;
+        }
+
+        .hero__video-text {
+          text-decoration: none;
+          font-size: 18px;
+          color: $primary-color;
+
+          &:hover {
+            color: $gray;
+            transition: all 0.3s ease;
+          }
+        }
+      }
+    }
+  }
+
+  &__visual {
+    flex: 0 0 50%;
+    position: relative;
+    height: 100%;
+
+    .hero__model {
+      height: 110%;
+      width: auto;
+      max-width: none;
+      position: absolute;
+      bottom: 0;
+      right: 35%;
+      z-index: 5;
+    }
+
+    .hero__testimonial {
+      margin: 0;
+      position: absolute;
+      z-index: 20;
+
+      &--first {
+        top: 0;
+        right: 0;
+        transform: translateY(70%);
+      }
+
+      &--second {
+        top: 0;
+        left: 0;
+        transform: translateY(200%) translateX(55%);
+      }
+    }
+  }
+}
