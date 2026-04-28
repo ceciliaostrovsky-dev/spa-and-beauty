@@ -1,0 +1,14 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencias (¡Muy importante que esté esto!)
+node_modules/
+
+# Archivos de compilación (Build)
+dist/
+dist-ssr/
+
+# Archivos de sistema ocultos
+.DS_Store
